@@ -8,7 +8,8 @@ import { useGameSocket } from "../game/useGameSocket";
 import { useLang, type MessageKey } from "../i18n";
 import { mediaUrl } from "../image";
 import { Button, Card, ErrorNote } from "../ui";
-import { usePinCheck } from "../game/usePinCheck";
+import { usePinCheck, type PinCheck } from "../game/usePinCheck";
+import { SelfPlayPage } from "./SelfPlayPage";
 import { useNow } from "../game/useNow";
 import { SoundToggle } from "../audio/SoundToggle";
 import { useGameSound } from "../audio/useGameSound";
@@ -19,9 +20,17 @@ const writeToken = (pin: string, v: string | null) => { try { if (v) localStorag
 
 const FATAL = new Set(["game_over", "kicked"]);
 
+/** A PIN either opens a live game (with a host) or a self-paced quiz (taken alone). The PIN tells which. */
 export function PlayPage() {
-  const { t } = useLang();
   const { pin = "" } = useParams();
+  const valid = isValidPin(pin);
+  const exists = usePinCheck(valid ? pin : null);
+  if (valid && exists.status === "ok" && exists.info?.selfPaced) return <SelfPlayPage pin={pin} info={exists.info} />;
+  return <LivePlayPage pin={pin} exists={exists} />;
+}
+
+function LivePlayPage({ pin, exists }: { pin: string; exists: PinCheck }) {
+  const { t } = useLang();
   const navigate = useNavigate();
   const valid = isValidPin(pin);
   const [nickname, setNickname] = useState("");
@@ -29,7 +38,6 @@ export function PlayPage() {
   const [joining, setJoining] = useState(false);
 
   // A link or QR code for a game that does not exist is turned away at once, before any connection is opened.
-  const exists = usePinCheck(valid ? pin : null);
   const { state, dispatch, send } = useGameSocket({
     pin: valid && exists.status === "ok" && !(exists.info?.over && readToken(pin) === null) ? pin : null,
     firstFrame: async () => {

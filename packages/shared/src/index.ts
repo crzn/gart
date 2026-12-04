@@ -13,3 +13,4 @@ export * from "./game";
 export * from "./usage";
 export * from "./interchange";
 export * from "./privacy";
+export * from "./selfPaced";

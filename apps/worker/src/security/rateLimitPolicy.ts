@@ -19,6 +19,8 @@ export const LIMITS = {
   updateConnectPerAdmin: { limit: 10, windowSec: 3600 },
   // Visitors without an account: a few games an hour per address.
   guestGamePerIp: { limit: 10, windowSec: 3600 },
+  // Self-paced quizzes: a whole class may sit behind one address, so this is generous.
+  selfStartPerIp: { limit: 300, windowSec: 3600 },
 } as const satisfies Record<string, Limit>;
 
 export const rlKey = {
@@ -33,6 +35,7 @@ export const rlKey = {
   updates: (adminId: string) => `updates:${adminId}`,
   updateConnect: (adminId: string) => `updates:connect:${adminId}`,
   guestGameIp: (ip: string) => `guest:game:ip:${ip}`,
+  selfStartIp: (ip: string) => `self:start:ip:${ip}`,
 };
 
 /** Pure fixed-window decision used by the Durable Object and unit tests. */

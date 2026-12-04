@@ -12,6 +12,7 @@ import { BrandBar } from "../game/parts";
 import { useGameSocket } from "../game/useGameSocket";
 import { useLang, type MessageKey } from "../i18n";
 import { Button, Card, ErrorNote } from "../ui";
+import { SelfHostPage } from "./SelfHostPage";
 
 interface GameInfo { id: string; pin: string; title: string; status: string }
 
@@ -38,7 +39,7 @@ function useControlledGame(id: string, role: "host" | "screen", guest: GuestGame
 }
 
 /** The address with the PIN already in it: copy it and send it in a messenger, nobody has to type the code. */
-function JoinLink({ pin }: { pin: string }) {
+export function JoinLink({ pin }: { pin: string }) {
   const { t } = useLang();
   const [copied, setCopied] = useState(false);
   const url = `${location.origin}/play/${pin}`;
@@ -64,7 +65,27 @@ function JoinLink({ pin }: { pin: string }) {
   );
 }
 
+/** Opens the host screen of a live game, or the results page of a self-paced quiz (no room, no host). */
 export function HostPage() {
+  const { t } = useLang();
+  const { id = "" } = useParams();
+  const [guest] = useState<GuestGame | null>(() => loadGuest(id));
+  const [kind, setKind] = useState<"loading" | "self" | "live">(guest ? "live" : "loading");
+  useEffect(() => {
+    if (guest) return;
+    let alive = true;
+    // If the game cannot be read, the live page takes over and shows the usual message (or sends the person to sign in).
+    api<{ game: { mode?: string } }>(`/api/games/${id}`)
+      .then((r) => { if (alive) setKind(r.game.mode === "self" ? "self" : "live"); })
+      .catch(() => { if (alive) setKind("live"); });
+    return () => { alive = false; };
+  }, [id, guest]);
+  if (kind === "loading") return <p className="m-auto text-sm text-ink-muted">{t("admin.loading")}</p>;
+  if (kind === "self") return <SelfHostPage id={id} />;
+  return <LiveHostPage />;
+}
+
+function LiveHostPage() {
   const { t } = useLang();
   const { id = "" } = useParams();
   const navigate = useNavigate();

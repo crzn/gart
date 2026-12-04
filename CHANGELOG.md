@@ -2,6 +2,13 @@
 
 All notable changes. Format based on Keep a Changelog; versions follow SemVer.
 
+## [0.15.0] - 2026-12-04: self-paced quiz, taken alone with no host
+
+### Added
+- **Self-paced quiz ("As a test").** In the quiz list, next to **Start game**, the new **As a test** button opens a quiz that players take alone. The operator gets a PIN, a link and a host page with each player's progress and points. A player enters a nickname and an avatar, answers the questions one by one on their own phone, sees whether each answer was right, and gets the result as points out of the most possible: **scored N of M points**.
+- The server keeps the clock, the order of questions and answers and the points, with the same scoring rules as a live game. A time-out counts as no answer.
+- Migration `0006_self_paced.sql`: a game mode column and a table for players' attempts. Self-paced games have no live room, no 20-minute limit and no sound or projector, and do not take one of the three live places.
+
 ## [0.14.3] - 2026-11-22: logo opens the showcase everywhere, sign-in only in the menu
 
 ### Changed

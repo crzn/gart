@@ -1,4 +1,4 @@
-import { Copy, FilePlus2, Play, Trash2 } from "lucide-react";
+import { Copy, FilePlus2, ListChecks, Play, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { QuizSettingsSchema, roleAtLeast, type AdminView, type ProjectedRow, type QuizSummary } from "@gart/shared";
@@ -38,7 +38,7 @@ export function QuizzesTab({ me }: { me: AdminView }) {
   const navigate = useNavigate();
   const [quota, setQuota] = useState<{ quizId: string; forecast: GameForecastView; safe: boolean } | null>(null);
 
-  async function startGame(quizId: string, extra: { safeMode?: boolean; acknowledgeQuota?: boolean } = {}) {
+  async function startGame(quizId: string, extra: { safeMode?: boolean; acknowledgeQuota?: boolean; selfPaced?: boolean } = {}) {
     setError(null);
     try {
       const r = await api<{ game: { id: string } }>("/api/games", { method: "POST", body: { quizId, ...extra } });
@@ -146,6 +146,7 @@ export function QuizzesTab({ me }: { me: AdminView }) {
                 </div>
                 <div className="flex items-center gap-2 sm:shrink-0">
                   {q.status === "active" ? <Button className="flex-1 sm:flex-none" aria-label={t("quiz.play")} onClick={() => void startGame(q.id)}><Play className="size-4" aria-hidden />{t("quiz.play")}</Button> : null}
+                  {q.status === "active" ? <Button variant="ghost" className="flex-1 sm:flex-none" aria-label={t("self.launch")} title={t("self.launchHint")} onClick={() => void startGame(q.id, { selfPaced: true })}><ListChecks className="size-4" aria-hidden />{t("self.launch")}</Button> : null}
                   <Button variant="ghost" className="!px-3.5" aria-label={t("quiz.duplicate")} title={t("quiz.duplicate")} onClick={() => void act(() => api(`/api/quizzes/${q.id}/duplicate`, { method: "POST", body: {} }))}><Copy className="size-4" aria-hidden /></Button>
                   {canDelete(q) ? (
                     <Button variant="ghost" className="!px-3.5 hover:!bg-red-500/30" aria-label={t("quiz.delete")} title={t("quiz.delete")} onClick={() => { if (window.confirm(t("quiz.confirmDelete"))) void act(() => api(`/api/quizzes/${q.id}`, { method: "DELETE" })); }}><Trash2 className="size-4" aria-hidden /></Button>

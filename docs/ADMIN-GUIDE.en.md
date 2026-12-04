@@ -112,6 +112,16 @@ Do not close the host tab needlessly, and do not open it in two places at once: 
 
 **QR code, sound and animation (host screen and projector).** The lobby shows a **QR code**: participants point their phone camera at it and land on the join page with the PIN already filled in. There are no animations anywhere. The top of the projector (and the player waiting screen) shows the logo, company name and slogan (default "Знай. Дій. Перемагай!", editable in Branding). Answer time is set for the whole quiz (default 15 s); questions have no time of their own. **Sound** starts switched off because browsers allow it only after a click. The switch is on the host screen and on the projector (press **Sound: off → On** there), and every player has a large round switch in the top-right corner of the phone, from the waiting screen to the end of the game. Each screen switches its own sound, so the projector and the host screen on one computer do not play twice unless both are on. The music is one scheme (Carpathians) and needs no setting. When the lobby opens, the six-second Gart intro plays, then a monotone waiting theme that builds as players join.
 
+## 5a-1. Self-paced quiz (no host)
+
+1. In the **Quizzes** tab press **As a test** next to an active quiz. A page opens with the **PIN**, the link for participants and the list of participants.
+2. Participants open the link, enter a nickname, pick an avatar and take the quiz alone on their own phone. Questions come one after another; the timer and the scoring are the same as in a live game. After each answer they see whether it was right, and the correct answer and explanation if the quiz settings show them.
+3. At the end the participant sees the result as **scored N of M points**. M is the most possible for all questions (every answer right and given at once).
+4. The host page refreshes each participant's progress on its own: questions done, points and correct answers.
+5. **Close the game** stops new participants from joining. Those already taking the quiz can finish it.
+
+A self-paced quiz has no 20-minute limit of a live game, does not take one of the three live places, and has no sound or projector. The number of participants is limited by the setting in the quiz settings.
+
 ## 5a-2. Privacy and data retention
 
 **Settings → Privacy** (owner and administrators) sets how long finished games are kept (30 days, 90 days, 1 year or until you delete them), your contact for data questions and an optional extra text. They appear on the public page `/privacy`, which is linked in the footer and on the join form. Old games are deleted automatically (at most once a day, on a sign-in or a new game; a shorter period applies as soon as you save). To erase one game at once, open its results in **Games** and press **Delete game**: all nicknames and answers go with it. The site is closed to search engines and AI crawlers by `robots.txt`.
